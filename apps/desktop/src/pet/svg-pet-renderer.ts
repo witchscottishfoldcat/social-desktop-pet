@@ -32,6 +32,9 @@ export function createSvgPetRenderer(update: (state: StarIsleVisualState) => voi
     setSpeaking(active) {
       commit({ speaking: active });
     },
+    setFacing(facing) {
+      commit({ facing });
+    },
     setReducedMotion(active) {
       commit({ reducedMotion: active });
     },

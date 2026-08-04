@@ -41,18 +41,27 @@ describe('createSvgPetRenderer（PetRenderer 适配层）', () => {
     expect(updates).toEqual([{ ...DEFAULT_VISUAL_STATE, reducedMotion: true }]);
   });
 
+  it('setFacing merges the desktop facing direction and notifies', () => {
+    const updates: unknown[] = [];
+    const renderer = createSvgPetRenderer((s) => updates.push(s));
+    renderer.setFacing('left');
+    expect(updates).toEqual([{ ...DEFAULT_VISUAL_STATE, facing: 'left' }]);
+  });
+
   it('state accumulates across calls (patch semantics)', () => {
     const updates: unknown[] = [];
     const renderer = createSvgPetRenderer((s) => updates.push(s));
     renderer.playMotion('wave', 2);
     renderer.setExpression('happy');
     renderer.setSpeaking(true);
+    renderer.setFacing('left');
     expect(updates.at(-1)).toEqual({
       motion: 'wave',
       intensity: 2,
       expression: 'happy',
       speaking: true,
       reducedMotion: false,
+      facing: 'left',
     });
   });
 
@@ -65,6 +74,7 @@ describe('createSvgPetRenderer（PetRenderer 适配层）', () => {
     renderer.setExpression('shy');
     renderer.setSpeaking(true);
     renderer.setReducedMotion(true);
+    renderer.setFacing('left');
     expect(updates).toEqual([]);
   });
 });
